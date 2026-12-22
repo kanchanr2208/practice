@@ -30,7 +30,12 @@ const countries = [
   { country: "Cabo Verde", code: "CV", regex: "^\\d{4}$" },
   { country: "Cambodia", code: "KH", regex: "^\\d{6}$" },
   { country: "Cameroon", code: "CM", regex: null },
-  { country: "Canada", code: "CA", regex: "^[A-CEGHJ-NPR-TVXY]\\d[A-CEGHJ-NPR-TV-Z] ?\\d[A-CEGHJ-NPR-TV-Z]\\d$" },
+  {
+    country: "Canada",
+    code: "CA",
+    regex:
+      "^[A-CEGHJ-NPR-TVXY]\\d[A-CEGHJ-NPR-TV-Z] ?\\d[A-CEGHJ-NPR-TV-Z]\\d$",
+  },
   { country: "Central African Republic", code: "CF", regex: null },
   { country: "Chad", code: "TD", regex: "^\\d{5}$" },
   { country: "Chile", code: "CL", regex: "^\\d{7}$" },
@@ -144,7 +149,11 @@ const countries = [
   { country: "Rwanda", code: "RW", regex: null },
   { country: "Saint Kitts and Nevis", code: "KN", regex: null },
   { country: "Saint Lucia", code: "LC", regex: null },
-  { country: "Saint Vincent and the Grenadines", code: "VC", regex: "^VC\\d{4}$" },
+  {
+    country: "Saint Vincent and the Grenadines",
+    code: "VC",
+    regex: "^VC\\d{4}$",
+  },
   { country: "Samoa", code: "WS", regex: null },
   { country: "San Marino", code: "SM", regex: "^4789\\d$" },
   { country: "Sao Tome and Principe", code: "ST", regex: null },
@@ -182,7 +191,11 @@ const countries = [
   { country: "Uganda", code: "UG", regex: null },
   { country: "Ukraine", code: "UA", regex: "^\\d{5}$" },
   { country: "United Arab Emirates", code: "AE", regex: null },
-  { country: "United Kingdom", code: "GB", regex: "^[A-Z]{1,2}\\d[A-Z\\d]? ?\\d[A-Z]{2}$" },
+  {
+    country: "United Kingdom",
+    code: "GB",
+    regex: "^[A-Z]{1,2}\\d[A-Z\\d]? ?\\d[A-Z]{2}$",
+  },
   { country: "United States", code: "US", regex: "^\\d{5}(-\\d{4})?$" },
   { country: "Uruguay", code: "UY", regex: "^\\d{5}$" },
   { country: "Uzbekistan", code: "UZ", regex: "^\\d{6}$" },
@@ -192,19 +205,17 @@ const countries = [
   { country: "Vietnam", code: "VN", regex: "^\\d{5}$" },
   { country: "Yemen", code: "YE", regex: null },
   { country: "Zambia", code: "ZM", regex: "^\\d{5}$" },
-  { country: "Zimbabwe", code: "ZW", regex: null }
+  { country: "Zimbabwe", code: "ZW", regex: null },
 ];
 
-
-
 function createOptions() {
-    const select = document.querySelector("#countries")
-    for(let i = 0; i < countries.length; i++) {
-        const option = document.createElement("option")
-        option.value = countries[i].code
-        option.textContent = countries[i].country
-        select.append(option)
-    }
+  const select = document.querySelector("#countries");
+  for (let i = 0; i < countries.length; i++) {
+    const option = document.createElement("option");
+    option.value = countries[i].code;
+    option.textContent = countries[i].country;
+    select.append(option);
+  }
 }
 
-createOptions()
+createOptions();
