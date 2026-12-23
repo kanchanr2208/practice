@@ -6,20 +6,47 @@
   <title>Document</title>
 </head>
 <body>
-  <img src="#">
+    <label for="search">Search for your favourite cat gifs here</label>
+    <br/>
+    <input type="search" id="search">
+    <br/>
+    <br/>
+    <img src="#">
+    <br/>
+    <br/>
+    <button type="submit"> Generate New Gif</button>
+  
   <script>
-    const img = document.querySelector("img")
     const apiKey = "leblbFGmvyEf7X8pb2KmSImycT6zGsRZ"
-    const url = `https://api.giphy.com/v1/gifs/random?api_key=${apiKey}&tag=cats&rating=r`
-    const imgUrl = null
-    fetch(url)
-    .then(function(response) {
-      return response.json()
-    }).then((response) => {
-      return (response.data.images.original.url) //this is the actual adress of the url. you can find it in the console object
-    }).then((response) => {
-      img.src = response
+
+    const img = document.querySelector("img")
+    const button = document.querySelector("button")
+    const input = document.querySelector("input")
+
+    function formatTags(input) {
+      return input
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '+') // Replace any non-alphanumeric characters with a single +
+        .replace(/^\+|\+$/g, '');    // Remove any + left at the start or end
+    }
+
+    button.addEventListener("click", () => {
+      const searchTags = input.value
+      console.log(searchTags)
+      const cleanTags = formatTags(searchTags)
+      const urlExtention = `+${cleanTags}`
+      const url = `https://api.giphy.com/v1/gifs/random?api_key=${apiKey}&tag=cats${urlExtention}`
+      fetch(url)
+      .then(function(response) {
+        return response.json()
+      }).then((response) => {
+        return (response.data.images.original.url) //this is the actual adress of the url. you can find it in the console object
+      }).then((response) => {
+        img.src = response
+        console.log(img.src)
+      })
     })
+    
   </script>
 </body>
 </html>
