@@ -30,6 +30,7 @@
         .replace(/^\+|\+$/g, '');    // Remove any + left at the start or end
     }
 
+    /*
     button.addEventListener("click", () => {
       const searchTags = input.value
       const cleanTags = formatTags(searchTags)
@@ -91,6 +92,36 @@
         document.body.appendChild(errorMsg)
       })
     })
+    */
+    
+    //recreating the fetching of random url using async/await
+
+    async function getCatGIFs() {
+      const searchTags = input.value
+      const cleanTags = formatTags(searchTags)
+      const urlExtention = `+${cleanTags}`
+      const url = `https://api.giphy.com/v1/gifs/random?api_key=${apiKey}&tag=cats${urlExtention}`
+      const testUrl = "https://httpbin.org/status/400" //endpoint to test different errors
+
+      try {
+        const response = await fetch(url)
+        if(!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`)
+        } else {
+          const json = await response.json()
+          const gifURL = json.data?.images?.original?.url
+          if(!gifURL) {
+            throw new Error (`No Matching GIF Found. Please try other keywords`)
+          } else {
+            img.src = gifURL
+          }
+        }
+      } catch(error) {
+        console.log(error)
+      }
+    }
+
+    button.addEventListener("click", getCatGIFs)
     
   </script>
 </body>
