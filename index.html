@@ -32,18 +32,63 @@
 
     button.addEventListener("click", () => {
       const searchTags = input.value
-      console.log(searchTags)
       const cleanTags = formatTags(searchTags)
       const urlExtention = `+${cleanTags}`
       const url = `https://api.giphy.com/v1/gifs/random?api_key=${apiKey}&tag=cats${urlExtention}`
+      const testUrl = "https://httpbin.org/status/400" //endpoint to test different errors
       fetch(url)
       .then(function(response) {
-        return response.json()
-      }).then((response) => {
-        return (response.data.images.original.url) //this is the actual adress of the url. you can find it in the console object
+        if (response.ok === true) {
+          return response.json()
+        } else {
+          //Response is received but there is a 4XX or 5XX error
+          throw new Error(`HTTP error! Status: ${response.status}`)
+        }
+        
+      }).then((response) => { 
+        const gifURL = response.data?.images?.original?.url //this is the actual adress of the url. you can find it in the console object
+        if(!gifURL) {
+          //GIPHY could not find the relevant Gif based on your query parameters
+          throw new Error (`No Matching GIF Found. Please try other keywords`)
+        } else {
+          return gifURL
+        }
+        
       }).then((response) => {
         img.src = response
         console.log(img.src)
+        //To remove any error message
+        const h1 = document.querySelector("h1")
+        console.log(h1)
+        if(h1 != null) {
+          document.body.removeChild(h1)
+        }
+      })
+      .catch((error) => {
+        //if no response is received. This means that the endpoint (aka URL) is incorrect, or there is a network error
+        const errorMsg = document.createElement("h1")
+        let solutionsMsg = ""
+        let errorString = error.toString()
+        console.log(errorString)
+        if(errorString.includes("TypeError")) {
+          solutionsMsg = "Please check your URL or connection"
+        } else if (errorString.includes("400")) {
+          solutionsMsg = "Please check your query parameters"
+        } else if (errorString.includes("401")) {
+          solutionsMsg = "Please check your API key"
+        } else if (errorString.includes("403")) {
+          solutionsMsg = "You dont have permission to access this data"
+        } else if (errorString.includes("404")) {
+          solutionsMsg = "Please check your URL"
+        } else if (errorString.includes("429")) {
+          solutionsMsg = "You Rate Limit has been reached"
+        } else if (errorString.includes("500")) {
+          solutionsMsg = "Server Side Crash. Please contact GIPHY"
+        } else if (errorString.includes("503")) {
+          solutionsMsg = "GIPHY is down or temporarily unavailable"
+        }
+        errorMsg.textContent = `${error}. ${solutionsMsg}`
+        document.body.appendChild(errorMsg)
       })
     })
     
